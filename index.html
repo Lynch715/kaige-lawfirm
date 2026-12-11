@@ -29,8 +29,36 @@
     @media(max-width:1100px){.layout{grid-template-columns:180px 1fr}.right{display:none}.stats{grid-template-columns:repeat(3,1fr)}.only-narrow{display:block}}
     @media(max-width:760px){.topbar{height:calc(64px + var(--sat));padding:var(--sat) 10px 0;gap:8px}.brand{min-width:0}.brand small{display:none}.clock{font-size:11px;line-height:1.2}.clock b{font-size:13px;white-space:nowrap}.clock-wide{display:none}.clock-compact{display:inline}.speed button{padding:5px 7px;min-height:44px;min-width:42px}.layout{display:block;padding:10px 10px 82px}.layout button,dialog button,.start button{min-height:44px}.side{display:none}.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stat:first-child{grid-column:span 2}.stat{padding:10px;min-width:0}.stat label{font-size:11px}.stat b{font-size:16px;overflow:hidden;text-overflow:ellipsis}.stat small{display:none}.stat:first-child small{display:block;font-size:10.5px;line-height:1.45;white-space:normal}.section{padding:15px}.studio{grid-template-columns:1fr}.set-card{min-height:210px}.qualities{grid-template-columns:1fr 1fr}.form,.picks{grid-template-columns:1fr}.script-grid,.work-grid,.facility-grid{grid-template-columns:1fr}.script>button,.work>button,.facility>button{width:100%;min-height:46px}.staff{grid-template-columns:43px minmax(0,1fr);gap:10px;align-items:start}.staff aside{grid-column:2;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:10px}.staff aside button{flex:none}.upgrade-split{display:block}.upgrade-split button{width:100%;margin-top:10px}.dfoot{padding:12px calc(12px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));align-items:stretch}.dfoot button{flex:1 1 auto;min-width:0;padding:8px 10px}.toast{bottom:calc(84px + var(--sab))}.bottomnav{position:fixed;display:grid;grid-template-columns:repeat(5,1fr);left:0;right:0;bottom:0;z-index:15;padding:5px 4px calc(5px + var(--sab));background:#191917;border-top:2px solid var(--brass)}.bottomnav button{border:0;box-shadow:none;background:transparent;color:#c3c6bc;padding:7px 2px;font-size:11px;min-height:44px}.bottomnav button.active{color:#edd49c}.start-card{padding:38px 28px}.operation-grid{grid-template-columns:1fr 1fr}}
     @media(max-width:760px){.studio>.dashboard{display:contents}.orders{grid-template-columns:repeat(3,minmax(0,1fr))}.set-card{order:1}.board{order:2}.quick{order:3}.premiere{grid-template-columns:96px minmax(0,1fr)}.premiere .poster-svg{width:96px}.orders{grid-template-columns:repeat(3,minmax(0,1fr))}.ip-grid,.audience-grid,.rival-grid{grid-template-columns:1fr}.ip-card p,.audience-card p,.rival-card p,.work p{min-height:0}.calendar-row{grid-template-columns:1fr}.project-actions,.card-actions{display:grid;grid-template-columns:1fr 1fr}.project-actions button,.card-actions button{min-width:0;width:100%}.slate-item{grid-template-columns:68px minmax(0,1fr);align-items:start}.slate-item>span:last-child{grid-column:2}}
-    @media(max-width:470px){.brand{width:38px;flex:none}.brand>div:last-child{display:none}.clock{margin-left:0;flex:1}}
+    .topbar > .topbar-save {
+      flex: none;
+      min-height: 44px;
+      white-space: nowrap;
+      color: #f3edde;
+      background: #2b2c28;
+      border-color: #5f6257;
+    }
+    .topbar > .topbar-save:focus-visible { outline-color: var(--brass2); }
     @media(max-width:360px){.topbar{gap:6px;padding:var(--sat) 6px 0}.speed{gap:2px}.speed button{padding:5px 6px}.start{padding:calc(12px + var(--sat)) 12px calc(12px + var(--sab))}.start-card{padding:34px 24px}.start h1{font-size:38px;letter-spacing:.03em;white-space:nowrap}.start p{font-size:15px;line-height:1.75}.start .actions{display:grid;grid-template-columns:1fr;margin-top:20px}.start .actions button{width:100%}}
+    @media (max-width: 540px) {
+      .topbar {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        grid-template-areas: "brand clock save" "speed speed speed";
+        height: auto;
+        row-gap: 5px;
+        padding-bottom: 8px;
+      }
+      .topbar .brand { grid-area: brand; }
+      .topbar .brand-mark { flex: none; }
+      .topbar .clock { grid-area: clock; margin-left: 0; }
+      .topbar > .topbar-save { grid-area: save; }
+      .topbar .speed {
+        grid-area: speed;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+      .topbar .speed button { min-width: 0; white-space: nowrap; }
+    }
     @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}button:hover:not(:disabled){transform:none}}
     /* ── 美术层：图没到位时静默降级回纯 CSS ── */
     .scene-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
@@ -137,6 +165,7 @@
   <div id="app" class="app hidden">
     <header class="topbar">
       <div class="brand"><div class="brand-mark" aria-hidden="true">律</div><div><b id="firmName">明诚律师事务所</b><small id="officeName">写字楼隔断间</small></div></div>
+      <button class="topbar-save" type="button" onclick="manualSave()">存档</button>
       <div id="clock" class="clock" role="status" aria-live="off"></div>
       <div class="speed" role="group" aria-label="推进速度"><button data-speed="0" aria-label="暂停" onclick="setSpeed(0)">Ⅱ</button><button class="step" aria-label="推进一周" title="推进一周（空格或 →）" onclick="stepWeek()">单周</button><button data-speed="1" aria-label="1 倍速" onclick="setSpeed(1)">1×</button><button data-speed="2" aria-label="2 倍速" onclick="setSpeed(2)">2×</button><button data-speed="4" aria-label="4 倍速" onclick="setSpeed(4)">4×</button></div>
     </header>
